@@ -1,0 +1,32 @@
+# Pulse 0.2 · Windows and Android
+
+Pulse is an independent, private PC monitor inspired by the process views and performance charts in Argus. It uses its own Windows collector. You can keep Argus installed. This is a candidate build for personal testing. The Windows installer is unsigned. The APK uses a local development signing key.
+
+## Connect once
+
+1. Install [Tailscale](https://tailscale.com/download) on both devices. Sign in with the **same personal account** and leave it connected. Use untagged devices. Both devices need permission to reach the PC on TCP 443 inside your private network. No public port forwarding is needed.
+2. Run **Pulse-Setup-x64.exe** on Windows 10/11 x64 as your normal user. Click Finish to open the dashboard. For a portable install, extract the entire Windows ZIP and launch **Pulse.cmd** instead. Close any older agent first. If your network needs HTTPS enabled, follow the Tailscale link on the dashboard. The private address ends in .ts.net. Give the PC a non-sensitive DNS name because HTTPS certificates are logged publicly. Pulse uses Tailscale Serve in the foreground. Keep its HTTPS port 443 free of other Serve sites. Do not enable Funnel.
+3. Install **Pulse.apk** on Android 8 or later with a current Android System WebView. Open Pulse, choose **Scan QR code** and aim at the private code on the PC. Allow camera access when prompted. The decoder runs on-device. You can enter the full PC address instead for read-only monitoring.
+
+Close the browser whenever you like. The Windows tray icon keeps the agent running. Right-click it and choose **Start at sign-in** for automatic startup. Open **Dashboard and pairing** to reconnect another phone. Keep the PC awake. On Android tap the connection status to see connection timing, retry or change PC. To use a browser on a phone, open the private HTTPS address on your tailnet.
+
+## Read the dashboard
+
+- **Overview** shows a minute of history. Tap any metric for current, average, minimum and peak readings. The headline shows CPU package and first GPU board power where available. Their sum excludes the display, rest of the PC and power supply losses. If neither sensor reports power, the headline shows uptime.
+- **Processes** groups by executable name or shows individual PIDs. Tap a column to sort and tap a row for usage, thread count, parent PID, runtime and read/write I/O rates. CPU is normalized across logical processors. Working sets include shared pages. I/O may include network and other non-disk transfers. Some protected processes are inaccessible. Missing icons use initials.
+- **Hardware** shows processor, memory, storage, battery, GPU and sensor readings as supported. For CPU watts, temperatures, fans and additional readings, run [LibreHardwareMonitor](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor/releases) with its WMI provider. Pulse reads its exposed sensors, without installing a kernel driver. NVIDIA telemetry comes from the installed driver’s nvidia-smi utility. The Windows GPU performance counter fallback is for a single adapter. Power and temperature availability depend on hardware, permissions and software. The Windows clock reading can reflect nominal frequency. Network totals can include virtual adapters. Size and throughput labels use binary units.
+- **Alerts** records CPU usage at 95%, memory at 90%, CPU temperature at 90 °C and GPU temperature at 85 °C after 20 seconds at or above the threshold. A five-minute cooldown limits repeats. The PC keeps the most recent 80 events in memory. The dashboard shows the latest ten. Tray notifications depend on Windows settings. Enable background alerts from the Android Alerts screen and grant notifications permission. Android checks roughly every 15 minutes or longer, subject to network, power and OS restrictions. A check summarizes new events. Closing the agent clears history. No public notification server is used. This is not a thermal protection system.
+
+## Controls and safety
+
+Remote control starts **off** at each launch. Right-click the tray icon, choose **Allow End Task** and confirm. On a QR-paired phone open Processes, pick the app, select End beside a PID and confirm. Unsaved work can be lost. The agent checks the same login, device key, HTTPS origin, PID, creation time, ownership, executable location and fresh process data. It excludes the agent, the Windows folder and selected connectivity helpers. Important software outside these locations can still be affected. Never run Pulse elevated.
+
+The QR contains a shared private control key. Keep the code and dashboard private. Hide the code after scanning. **Reset pairing key** turns control off and revokes control for all previously paired phones. To remove read access, revoke the device in the Tailscale console. Devices on the same authorized Tailscale account can read telemetry without the QR key. The PC trusts local programs and Tailscale Serve identity headers. Use a personal PC with trusted local users. Do not share the device.key file. The key and diagnostic log are stored under %LOCALAPPDATA%\PulseMonitor. No process list is written to a remote database.
+
+## If connection takes more than ten seconds
+
+Open the PC address in the phone browser on cellular data. Check both Tailscale clients, the PC sleep state, account identity, HTTPS approval and the Pulse tray icon. A startup failure can also mean localhost port 8765 is occupied. Check %LOCALAPPDATA%\PulseMonitor\pulse.log. For a stale desktop tab, reopen Dashboard and pairing from the tray. For a renamed device, scan again.
+
+The phone loads its interface locally and fetches the most recent snapshot approximately once a second while in the foreground. Requests time out after 3.2 seconds and automatically retry after 0.2–1.6 seconds. Returning to the app and changing networks trigger new requests. The client rejects incoming readings already four seconds old, marks delayed data and hides the main view after approximately 5.7 seconds of sample age. Graphs deliberately retain a minute of history. Slower inventory data such as disk capacity and battery are refreshed on a separate cycle. Ten seconds is a connection target, subject to the network, phone scheduling and PC availability.
+
+To uninstall, quit from the Windows tray first. Use Windows Installed Apps or remove the extracted portable folder. Portable users should disable Start at sign-in before deleting the folder and remove the local PulseMonitor data directory separately. Tailscale is managed independently.

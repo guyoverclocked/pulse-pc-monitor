@@ -1,0 +1,12 @@
+http://127.0.0.1:8765
+Load 0.328
+Expired stale samples
+Online recovery 0.041
+Hung request recovery 4.407
+Graph details, search, groups, hardware, alerts, stale rejection and six viewport sizes passed
+20 simulated first loads, fixed 310 ms delay, 300 unique applications
+Median 0.469 s, p95 0.898 s, max 0.938 s
+Full list and live search passed.
+Superseded responses were discarded
+Five simulated network returns in seconds [0.038, 0.044, 0.041, 0.036, 0.035]
+Permission denial and restoration passed

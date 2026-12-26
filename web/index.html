@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#0c1017" />
+    <title>Pulse · PC monitor</title>
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" href="/192.png" />
+    <link rel="stylesheet" href="/theme.css" />
+    <script defer src="/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="line">
+        <div class="logo">
+          <svg viewBox="0 0 32 32"><path d="M2 17h7l5-13 6 24 5-13h5" /></svg>
+        </div>
+        <div id="device">
+          <h1 id="host">Pulse</h1>
+          <small id="latency">Waiting for your PC</small>
+        </div>
+      </div>
+      <button id="state">Connecting</button>
+    </header>
+    <div id="note" role="status">Looking for your PC…</div>
+    <main hidden>
+      <section id="overview">
+        <div class="hero">
+          <div class="eyebrow" id="powerLabel"></div>
+          <div class="big" id="power"></div>
+          <div id="parts"></div>
+          <img src="/rig.svg" alt="" class="chip" />
+        </div>
+        <div class="spread heading">
+          <h2>Performance</h2>
+          <small>Last 60 seconds</small>
+        </div>
+        <div id="metrics"></div>
+        <div class="spread heading">
+          <h2>Top processes</h2>
+          <button class="link" id="more">View all →</button>
+        </div>
+        <div id="top"></div>
+      </section>
+      <section id="processes">
+        <div class="spread heading">
+          <h2>Processes <span id="count"></span></h2>
+          <nav>
+            <button id="apps" aria-pressed="true">Groups</button
+            ><button id="all" aria-pressed="false">List</button>
+          </nav>
+        </div>
+        <label class="line search"
+          ><svg viewBox="0 0 24 24">
+            <circle cx="10" cy="10" r="7" />
+            <path d="M15 15L22 22" /></svg
+          ><input
+            type="search"
+            id="query"
+            placeholder="Search name or PID"
+            aria-label="Search name or PID"
+        /></label>
+        <div class="row" id="sort">
+          <button>Name</button><button>CPU</button><button>Memory</button>
+        </div>
+        <div id="list"></div>
+      </section>
+      <section id="hardware">
+        <h2>Hardware</h2>
+        <div id="specs"></div>
+      </section>
+      <section id="alerts">
+        <h2>Alerts</h2>
+        <div id="notices"></div>
+      </section>
+    </main>
+    <div id="tabs">
+      <button data-page="overview">
+        <svg viewBox="0 0 24 24">
+          <rect x="3" y="3" width="7" height="7" rx="2" />
+          <rect x="14" y="3" width="7" height="7" rx="2" />
+          <rect x="3" y="14" width="7" height="7" rx="2" />
+          <rect x="14" y="14" width="7" height="7" rx="2" /></svg
+        >Overview
+      </button>
+      <button data-page="processes">
+        <svg viewBox="0 0 24 24">
+          <path d="M9 5h12M9 12h12M9 19h12M3 5h1M3 12h1M3 19h1" /></svg
+        >Processes
+      </button>
+      <button data-page="hardware">
+        <svg viewBox="0 0 24 24">
+          <rect x="5" y="5" width="14" height="14" rx="3" />
+          <path
+            d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3M9 9h6v6H9z"
+          /></svg
+        >Hardware
+      </button>
+      <button data-page="alerts">
+        <svg viewBox="0 0 24 24">
+          <path
+            d="M5 10a7 7 0 0 1 14 0c0 6 2 6 2 7H3c0-1 2-1 2-7m5 10q2 3 4 0"
+          /></svg
+        >Alerts
+      </button>
+    </div>
+    <dialog id="sheet">
+      <div class="spread">
+        <h2 id="title"></h2>
+        <button id="done">Done</button>
+      </div>
+      <div id="details"></div>
+      <div id="actions"></div>
+    </dialog>
+  </body>
+</html>

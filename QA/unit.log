@@ -1,0 +1,22 @@
+test_address (test_agent.Access.test_address) ... ok
+test_bad_payload (test_agent.Access.test_bad_payload) ... ok
+test_eligible_mock_only (test_agent.Access.test_eligible_mock_only) ... ok
+test_exited (test_agent.Access.test_exited) ... ok
+test_expired (test_agent.Access.test_expired) ... ok
+test_missing_key (test_agent.Access.test_missing_key) ... ok
+test_no_header (test_agent.Access.test_no_header) ... ok
+test_protected (test_agent.Access.test_protected) ... ok
+test_read_only (test_agent.Access.test_read_only) ... ok
+test_rotated_key (test_agent.Access.test_rotated_key) ... ok
+test_wrong_account (test_agent.Access.test_wrong_account) ... ok
+test_wrong_birth (test_agent.Access.test_wrong_birth) ... ok
+test_wrong_origin (test_agent.Access.test_wrong_origin) ... ok
+test_alerts (test_agent.Readings.test_alerts) ... ok
+test_missing_samples (test_agent.Readings.test_missing_samples) ... ok
+test_no_devices (test_agent.Readings.test_no_devices) ... ok
+test_sensor_units_and_expiry (test_agent.Readings.test_sensor_units_and_expiry) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.006s
+
+OK

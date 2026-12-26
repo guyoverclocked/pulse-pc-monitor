@@ -1,0 +1,33 @@
+# Local credentials and signing material
+.env
+.env.*
+*.key
+*.pem
+*.jks
+*.p12
+*.keystore
+*.pfx
+local.properties
+sample*.png.txt
+sample[0-9]*.png
+
+# Development files
+__pycache__/
+*.py[cod]
+.venv/
+.ruff_cache/
+.pytest_cache/
+.DS_Store
+.idea/
+.vscode/
+*.log
+!QA/*.log
+
+# Build output distributed in GitHub Releases
+*.apk
+*.idsig
+*.exe
+*.zip
+build/
+dist/
+runtime/
